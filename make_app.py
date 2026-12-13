@@ -548,15 +548,25 @@ class UrokiWidget : AppWidgetProvider() {
                         nSubj = rawToday[nxt].replace("|", " • каб.")
                     } else { nTime = "После звонка"; nSubj = "Уроки окончены!" }
                     found = true; break
-                } else if (now < st) {
-                    status = if (i == 0) "ДО НАЧАЛА УРОКОВ" else "ПЕРЕМЕНА"
-                    curr = if (i == 0) "Скоро 1-й урок" else "Перерыв"
-                    nextWake = st
-                    countdownSec = (st * 60L - nowSec).coerceAtLeast(1L)
+                                } else if (now < st) {
+                    val isFirst = (0 until i).all { rawToday[it] == "-" }
+                    val diffMin = st - now
+                    if (isFirst && diffMin > 60) {
+                        status = "НЕТ УРОКОВ"
+                        curr = "❚❚ Отдых"
+                        nextWake = st - 60
+                        countdownSec = 0L
+                    } else {
+                        status = if (isFirst) "ДО НАЧАЛА УРОКОВ" else "ПЕРЕМЕНА"
+                        curr = if (isFirst) "Скоро урок" else "Перерыв"
+                        nextWake = st
+                        countdownSec = (st * 60L - nowSec).coerceAtLeast(1L)
+                    }
                     nTime = "Начало в ${bellStr[i].substringBefore("-")}"
                     nSubj = subj
                     found = true; break
                 }
+                
             }
 
             if (countdownSec > 0L) {
