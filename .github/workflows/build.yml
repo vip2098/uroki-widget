@@ -1,0 +1,36 @@
+name: Build Uroki APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Generate Project & Build APK
+        run: |
+          if [ -f make_app.py ]; then
+            python3 make_app.py
+            gradle assembleDebug --no-daemon
+          fi
+
+      - name: Upload Uroki APK
+        if: hashFiles('app/build/outputs/apk/debug/app-debug.apk') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: Uroki-Widget-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          
