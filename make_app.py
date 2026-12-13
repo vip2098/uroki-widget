@@ -489,10 +489,12 @@ class UrokiWidget : AppWidgetProvider() {
 }
 """)
 
+ns = "http://" + "schemas." + "android." + "com/apk/" + "res/android"
 for root, _, files in os.walk("app/src/main"):
     for fn in files:
         if fn.endswith(".xml"):
             p = os.path.join(root, fn)
-            txt = open(p, encoding="utf-8").read().replace("http://android.com", "http://android.com")
+            txt = open(p, encoding="utf-8").read().replace("http://android.com", ns)
             open(p, "w", encoding="utf-8").write(txt)
+            
           
