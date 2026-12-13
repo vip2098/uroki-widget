@@ -523,7 +523,7 @@ class UrokiWidget : AppWidgetProvider() {
             val now = nowSec / 60
             val rawToday = s.days[dow].orEmpty()
             var showDay = dow
-            var status = "УРОКИ ЗАКОНЧИЛИСЬ"
+            var status = "Уроки закончились"
             var curr = "❚❚ Уроков нет"
             var nTime = "Свободное время"
             var nSubj = "Отдыхай"
